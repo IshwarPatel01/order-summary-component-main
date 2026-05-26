@@ -1,0 +1,248 @@
+*,
+*::after,
+*::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html{
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+:root{
+   /* typography */
+   --ff-primary : "Red Hat Display" , sans sarif;
+   --fw-medium :  500;
+   --fw-bold   :  700 ;
+   --fw-black  :   900;
+
+   --fs-body : 1rem ; /* 16px*/
+
+   /* spacing  */
+   --space-100 : 0.5rem;
+   --space-200 : 1rem;
+   --space-300 : 1.5rem;
+   --space-400 : 2rem;
+   --space-500 : 2.5rem;
+
+    /* component specific */
+    --card-bg : var(--clr-blue-50);
+}
+
+:root {
+      /* Primary */
+      --clr-pale-blue: hsl(225, 100%, 94%);
+      --clr-bright-blue: hsl(245, 75%, 52%);
+
+      /* Neutral */
+      --clr-very-pale-blue: hsl(225, 100%, 98%);
+      --clr-desaturated-blue: hsl(224, 23%, 55%);
+      --clr-dark-blue: hsl(223, 47%, 23%);
+      --clr-white: hsl(0, 0%, 100%);
+
+      /* Typography */
+      --ff-primary: 'Red Hat Display', sans-serif;
+      --fw-medium: 500;
+      --fw-bold: 700;
+      --fw-black: 900;
+      --fs-body: 1rem;                    /* 16px */
+      --fs-heading: 1.5rem;              /* 24px */
+
+      /* Spacing Scale (8px base) */
+      --space-100: 0.5rem;    /* 8px */
+      --space-150: 0.75rem;   /* 12px */
+      --space-200: 1rem;      /* 16px */
+      --space-300: 1.5rem;    /* 24px */
+      --space-400: 2rem;      /* 32px */
+      --space-500: 2.5rem;    /* 40px */
+
+      /* Card Specific */
+      --card-max-width: 20rem;          /* 320px */
+      --card-padding: var(--space-300);
+      --card-border-radius: 1.25rem;        /* 20px */
+      --card-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+      --plan-bg: hsla(225, 100%, 94%, 0.3);
+      --plan-border-radius: 0.75rem;
+
+      /* Button Specific */
+      --btn-border-radius: 0.75rem;
+      --btn-padding: var(--space-200) var(--space-300);
+
+      /* Transitions */
+      --transition-duration: 0.2s;
+      --transition-easing: ease;
+    }
+
+    /* global */
+    body{
+        font-family: var(--ff-primary);
+        font-size: var(--fs-body);
+        font-weight: var(--ff-primary);
+        line-height: 1.5;
+        
+        color: var(--clr-desaturated-blue);
+        background-color: var(--clr-very-pale-blue);
+        
+        /* background pattern SVG */
+        background-image: url('https://cdn.jsdelivr.net/gh/Negligence/order-summary-component@main/images/pattern-background-mobile.svg');
+        background: no-repeat;
+        background-size: contain;
+        background-position: top center;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: var(--space-300);
+
+    }
+
+    /* card */
+    .card {
+        max-width: var(--card-max-width);
+        width: 100%;
+        background-color: var(--clr-white);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(---card-shadow);
+        overflow: hidden;
+    }
+
+    /* Hero Image */
+    .card__image img{
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* content */
+    .card__content{
+        padding: var(--space-400) var(--space-300);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-200);
+    }
+
+    .card__title{
+        font-size: var(--fs-heading);
+        font-weight: var(--fw-black);
+        color: var(--clr-dark-blue);
+    }
+
+    .card__description {
+        line-height: 1.6;
+        padding: 0 var(--space-100);
+    }
+
+    .card__plan{
+        display: flex;
+        align-items: center;
+        gap: var(--space-200);
+        background-color: var(--clr-very-pale-blue);
+        border-radius: var(--plan-border-radius);
+        padding: var(--space-200);
+        margin-top: var(--space-100);
+    }
+
+    .card__plan-icon {
+        width: 3rem;
+        height: 3rem;
+        flex-shrink: 0;
+        }
+        
+    .card__plan-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            }
+            
+    .card__plan-name {
+        font-weight: var(--fw-black);
+        color: var(--clr-dark-blue);
+        font-size: var(--fs-body);
+        }     
+                
+    .card__plan-price{
+        color: var(--clr-desaturated-blue);
+        font-size: var(--fs-body);
+        } 
+
+    .card__plan-change{
+        margin-left: auto;
+        color: var(--clr-bright-blue);
+        font-weight: var(--fw-bold);
+        font-size: 0.875rem;
+        text-decoration: underline;
+        transform: color var(--transition-duration) var(--transition-easing),
+        text-decoration var(--transition-duration)
+        var(--transition-easing)
+        ;
+    }
+
+    .card__plan-change:hover,
+    .card__plan-change:focus-visible{
+        color: hsl(245, 75%, 65%);
+        text-decoration: none;
+    }
+    
+    /* buttons */
+    .cards__actions{
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-150);
+        margin-top: var(--space-100);
+    }
+
+    .card__btn{
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-family: var(--ff-primary);
+        font-size: var(--fs-body);
+        font-weight: var(--fw-bold);
+        border: none;
+        border-radius: var(--btn-border-radius);
+        padding: var(--btn-padding);
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color var(--transition-duration) var(--transition-easing);
+    }
+
+    .card__btn--primary{
+        background-color: var(--clr-bright-blue);
+        color: var(--clr-white);
+        box-shadow: 0 1rem 1.25rem hsla(245, 75%, 52%, 0.3);
+    }
+
+    .card__btn--primary:hover,
+        .card__btn--secondary:focus-visible{
+            background-color: var(--clr-desaturated-blue);
+        }
+    
+
+    .card__btn--secondary{
+        background-color: transparent;
+        color: var(--clr-desaturated-blue);
+    }
+
+    .card__btn-secondary:hover,
+    .card__btn--primary:focus-visible{
+        color: var(--clr-dark-blue);
+    }
+
+    /* min-width: 600px */
+    @media (min-width: 600px) {
+      body{
+          background-image: url('https://cdn.jsdelivr.net/gh/Negligence/order-summary-component@main/images/pattern-background-desktop.svg');
+          background-size: contain;
+          padding: var(--space-400);
+        }
+
+        .card__content {
+            padding: var(--space-500) var(--space-400);
+
+        }
+    } 
+
